@@ -1,4 +1,4 @@
-namespace core;
+namespace storage_segment_core;
 
 import std;
 

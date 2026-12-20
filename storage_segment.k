@@ -1,7 +1,7 @@
 namespace storage_segment;
 
 import std;
-import .internal.core;
+import .internal.storage_segment_core;
 
 struct BlobSlice {
     ok:          bool = false,
@@ -23,7 +23,7 @@ fn append_blob(seg: u8[>..]&, data: const u8[:]) -> bool {
     seg.push(data.len as! u8);
     let start = seg.len;
     for i in 0..data.len { seg.push(data[i]); }
-    let c = core::payload_sum(seg[..], start, seg.len);
+    let c = storage_segment_core::payload_sum(seg[..], start, seg.len);
     seg.push(c);
     return true;
 }
@@ -40,7 +40,7 @@ fn read_blob(buf: const u8[:], off: i64) -> BlobSlice {
     if plen <= 0 || end + 1 > buf.len {
         return BlobSlice { ok: false, rc: 1, payload_len: 0, next_off: 0 };
     }
-    let want = core::payload_sum(buf, off + 2, end);
+    let want = storage_segment_core::payload_sum(buf, off + 2, end);
     if buf[end] != want {
         return BlobSlice { ok: false, rc: 3, payload_len: 0, next_off: 0 };
     }
