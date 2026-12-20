@@ -1,6 +1,6 @@
 # k-storage-segment
 
-K0675 · 可轮转记录段 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0675 · 可轮转记录段 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 可轮转日志段记录读取器，校验记录头魔数、长度边界与载荷校验和，绝不把损坏记录当作有效数据返回。
 
@@ -11,7 +11,7 @@ K0675 · 可轮转记录段 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import storage_segment;`：
 
 ```sh
-k add kense-labs/k-storage-segment --version "^0.1.0"
+k add kense-labs/k-storage-segment --version "^0.1.1"
 k lock
 k audit
 ```
