@@ -10,14 +10,14 @@ struct BlobSlice {
     next_off:    i64  = 0,
 }
 
-fn segment_diagnostic(rc: i64) -> const u8[:] {
+inline fn segment_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "offset out of segment bounds"; }
     if rc == 2 { return "invalid segment record magic"; }
     return "corrupted segment payload checksum";
 }
 
-fn append_blob(seg: u8[>..]&, data: const u8[:]) -> bool {
+inline fn append_blob(seg: u8[>..]&, data: const u8[:]) -> bool {
     if data.len <= 0 || data.len > 200 { return false; }
     seg.push(0x5E);
     seg.push(data.len as! u8);
@@ -28,7 +28,7 @@ fn append_blob(seg: u8[>..]&, data: const u8[:]) -> bool {
     return true;
 }
 
-fn read_blob(buf: const u8[:], off: i64) -> BlobSlice {
+inline fn read_blob(buf: const u8[:], off: i64) -> BlobSlice {
     if off < 0 || off + 3 > buf.len {
         return BlobSlice { ok: false, rc: 1, payload_len: 0, next_off: 0 };
     }
